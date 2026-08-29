@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}HangMaster AI — Premium Hangman Game{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero__letters" id="floating-letters" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <span class="pill"><span class="dot"></span> 8 categories · {{ categories|length * 20 }}+ words</span>
+    <h1 class="hero__title"><span class="neon">HangMaster</span> <span class="gold">AI</span></h1>
+    <p class="hero__sub">Challenge Your Vocabulary — six lives, one ticking clock and a word that refuses to reveal itself.</p>
+
+    <div class="hero__cta">
+      <a class="btn btn--neon btn--lg" href="{{ url_for('game') }}">▶ Play Now</a>
+      <form method="post" action="{{ url_for('game') }}" class="inline-form">
+        <input type="hidden" name="mode" value="daily" />
+        <input type="hidden" name="difficulty" value="medium" />
+        <button class="btn btn--ghost" type="submit">📅 Daily Challenge</button>
+      </form>
+    </div>
+
+    <dl class="stats">
+      <div class="card stat"><dd>{{ stats.played }}</dd><dt>Games Played</dt></div>
+      <div class="card stat"><dd>{{ stats.wins }}</dd><dt>Wins</dt></div>
+      <div class="card stat"><dd>{{ stats.losses }}</dd><dt>Losses</dt></div>
+      <div class="card stat"><dd>{{ stats.streak }}</dd><dt>Current Streak</dt></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section__title">Pick your arena</h2>
+  <div class="grid grid--4">
+    {% for cid, cat in categories.items() %}
+    <form method="post" action="{{ url_for('game') }}" class="card card--link">
+      <input type="hidden" name="category" value="{{ cid }}" />
+      <input type="hidden" name="difficulty" value="medium" />
+      <input type="hidden" name="mode" value="classic" />
+      <button type="submit" class="card__btn">
+        <span class="card__icon">{{ cat.icon }}</span>
+        <h3>{{ cat.name }}</h3>
+        <p>{{ cat.blurb }}</p>
+        <span class="card__meta">{{ cat.words|length }} words</span>
+      </button>
+    </form>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section__title">Three ways to suffer</h2>
+  <div class="grid grid--3">
+    {% for did, diff in difficulties.items() %}
+    <div class="card">
+      <h3 class="gold">{{ diff.label }}</h3>
+      <p>{{ diff.blurb }}</p>
+      <p class="card__meta">Score ×{{ diff.multiplier }} · {{ diff.seconds }}s</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section__title">Start a custom round</h2>
+  <form method="post" action="{{ url_for('game') }}" class="card setup">
+    <label>Category
+      <select name="category">
+        {% for cid, cat in categories.items() %}<option value="{{ cid }}">{{ cat.icon }} {{ cat.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Difficulty
+      <select name="difficulty">
+        {% for did, diff in difficulties.items() %}<option value="{{ did }}" {% if did == 'medium' %}selected{% endif %}>{{ diff.label }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Mode
+      <select name="mode">
+        <option value="classic">🎮 Classic</option>
+        <option value="daily">📅 Daily Challenge (+25%)</option>
+        <option value="lucky">🍀 Lucky Word (+50%)</option>
+        <option value="mystery">🎭 Mystery Category</option>
+      </select>
+    </label>
+    <button class="btn btn--neon" type="submit">Start Round</button>
+  </form>
+</section>
+{% endblock %}

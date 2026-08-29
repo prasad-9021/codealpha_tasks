@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy — HangMaster AI{% endblock %}
+{% block description %}HangMaster AI stores game state in a signed session cookie and nothing else. No accounts, no tracking, no data sharing.{% endblock %}
+
+{% block content %}
+<section class="section section--narrow">
+  <h1>Privacy <span class="neon">Policy</span></h1>
+  <p class="muted">Last updated: 29 July 2026</p>
+
+  <div class="card"><h2>What we store</h2><p>A signed Flask session cookie holding the current word, your guesses, your win/loss counters and your streak. That is the entire dataset.</p></div>
+  <div class="card"><h2>What we do not store</h2><p>No account, no email, no IP logging, no analytics profile and no server-side database. Closing the browser clears the session.</p></div>
+  <div class="card"><h2>Cookies</h2><p>Exactly one cookie: the Flask session. It is signed with the application secret key and contains no personal information.</p></div>
+  <div class="card"><h2>Third parties</h2><p>Web fonts are requested from Google Fonts. Sound effects are synthesised in your browser with the Web Audio API, so no audio files are downloaded.</p></div>
+  <div class="card"><h2>Your control</h2><p>Clear your browser cookies for this site to erase everything instantly and permanently.</p></div>
+
+  <div class="game__actions">
+    <a class="btn btn--neon" href="{{ url_for('game') }}">Back to the game</a>
+    <a class="btn btn--ghost" href="{{ url_for('contact') }}">Ask a question</a>
+  </div>
+</section>
+{% endblock %}

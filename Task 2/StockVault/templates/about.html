@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}About — StockVault Smart Portfolio Tracker{% endblock %}
+
+{% block content %}
+<div class="dashboard-header" style="margin-bottom: 2rem;">
+  <h1 style="font-size: 2rem; font-family: var(--font-heading);">About StockVault</h1>
+  <p style="color: var(--text-muted); font-size: 0.95rem;">An educational Python web application created as part of the CodeAlpha Python Programming Internship.</p>
+</div>
+
+<!-- Project Overview Card -->
+<div class="glass-card" style="margin-bottom: 2rem;">
+  <div class="section-title">
+    <h2><i class="fas fa-vault" style="color: var(--accent-primary);"></i> Project Overview & Mission</h2>
+  </div>
+  <p style="font-size: 1rem; color: var(--text-main); margin-bottom: 1rem; line-height: 1.7;">
+    <strong>StockVault</strong> is a modern, responsive web application designed to fulfill and surpass the official <strong>CodeAlpha "Stock Portfolio Tracker"</strong> assignment. It provides an intuitive financial dashboard experience where users can manage simulated stock portfolios, calculate investment values, analyze asset allocations, assess risk concentration, and export clean reports in CSV and TXT formats.
+  </p>
+  <p style="font-size: 0.925rem; color: var(--text-muted); line-height: 1.6;">
+    Per assignment specifications, all stock quotes are retrieved from a predefined Python dictionary rather than live financial APIs. This ensures complete offline functionality, deterministic calculations, and zero external API dependencies.
+  </p>
+</div>
+
+<!-- CodeAlpha Requirements Fulfilled Checklist Card -->
+<div class="glass-card" style="margin-bottom: 2rem;">
+  <div class="section-title">
+    <h2><i class="fas fa-clipboard-check"></i> CodeAlpha Internship Requirements Checklist</h2>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-top: 1rem;">
+    
+    <div style="background: var(--bg-glass); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+      <h4 style="font-size: 0.95rem; color: var(--success); margin-bottom: 0.4rem;">
+        <i class="fas fa-check-circle"></i> 1. Stock Selection & Entry
+      </h4>
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Interactive UI dropdown and validation for selecting stock symbols.</p>
+    </div>
+
+    <div style="background: var(--bg-glass); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+      <h4 style="font-size: 0.95rem; color: var(--success); margin-bottom: 0.4rem;">
+        <i class="fas fa-check-circle"></i> 2. Quantity Input
+      </h4>
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Strict numeric quantity validation supporting integer and decimal shares.</p>
+    </div>
+
+    <div style="background: var(--bg-glass); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+      <h4 style="font-size: 0.95rem; color: var(--success); margin-bottom: 0.4rem;">
+        <i class="fas fa-check-circle"></i> 3. Hardcoded Python Dictionary
+      </h4>
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Predefined <code>STOCK_PRICES</code> and <code>STOCK_METADATA</code> Python dictionaries.</p>
+    </div>
+
+    <div style="background: var(--bg-glass); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+      <h4 style="font-size: 0.95rem; color: var(--success); margin-bottom: 0.4rem;">
+        <i class="fas fa-check-circle"></i> 4. Investment Calculation
+      </h4>
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Arithmetic formula: <code>Investment = Stock Price × Quantity</code>.</p>
+    </div>
+
+    <div style="background: var(--bg-glass); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+      <h4 style="font-size: 0.95rem; color: var(--success); margin-bottom: 0.4rem;">
+        <i class="fas fa-check-circle"></i> 5. Total Investment Display
+      </h4>
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Real-time aggregated portfolio investment value in Indian Rupees (₹).</p>
+    </div>
+
+    <div style="background: var(--bg-glass); padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+      <h4 style="font-size: 0.95rem; color: var(--success); margin-bottom: 0.4rem;">
+        <i class="fas fa-check-circle"></i> 6. CSV & TXT File Exports
+      </h4>
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Export holdings directly as downloadable <code>.csv</code> and formatted <code>.txt</code> reports.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Technology Stack & Architecture Grid -->
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;" class="about-grid">
+  
+  <div class="glass-card">
+    <div class="section-title">
+      <h2><i class="fas fa-code"></i> Technology Stack</h2>
+    </div>
+    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; color: var(--text-muted); font-size: 0.9rem;">
+      <li style="display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fab fa-python" style="color: #3776ab; font-size: 1.2rem;"></i>
+        <span><strong>Python 3</strong> — Core backend logic, calculations, file export generation</span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fas fa-server" style="color: var(--accent-primary); font-size: 1.1rem;"></i>
+        <span><strong>Flask Framework</strong> — HTTP routing, session management, template rendering</span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fab fa-html5" style="color: #e34f26; font-size: 1.2rem;"></i>
+        <span><strong>HTML5 & Jinja2</strong> — Semantic layout structure & dynamic template rendering</span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fab fa-css3-alt" style="color: #1572b6; font-size: 1.2rem;"></i>
+        <span><strong>Vanilla CSS3</strong> — Custom Glassmorphism design system & dark/light themes</span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fab fa-js" style="color: #f7df1e; font-size: 1.2rem;"></i>
+        <span><strong>JavaScript (ES6)</strong> — Dynamic UI, AJAX requests, LocalStorage theme sync</span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fas fa-chart-pie" style="color: var(--accent-secondary); font-size: 1.1rem;"></i>
+        <span><strong>Chart.js</strong> — Responsive interactive doughnut, bar, and sector distribution charts</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="glass-card">
+    <div class="section-title">
+      <h2><i class="fas fa-star"></i> Unique Advanced Features</h2>
+    </div>
+    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; color: var(--text-muted); font-size: 0.9rem;">
+      <li><strong style="color: var(--text-main);">Portfolio Allocation Engine:</strong> Computes exact percentage distribution for each holding.</li>
+      <li><strong style="color: var(--text-main);">Educational Risk Meter:</strong> Evaluates single-stock concentration risk (Low, Moderate, High).</li>
+      <li><strong style="color: var(--text-main);">Rule-Based Insights Engine:</strong> Generates dynamic educational feedback on portfolio balance.</li>
+      <li><strong style="color: var(--text-main);">CSV Import Feature:</strong> Upload and parse previously exported CSV portfolio files.</li>
+      <li><strong style="color: var(--text-main);">Demo Portfolio Loader:</strong> One-click preset dataset loading for rapid reviewer testing.</li>
+    </ul>
+  </div>
+
+</div>
+
+<style>
+@media (max-width: 800px) {
+  .about-grid { grid-template-columns: 1fr !important; }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Contact — HangMaster AI{% endblock %}
+{% block description %}Send feedback, bug reports or word suggestions to the HangMaster AI team.{% endblock %}
+
+{% block content %}
+<section class="section section--narrow">
+  <h1>Contact <span class="neon">us</span></h1>
+  <p class="lead">Found a bug, want a new category, or spotted a word that deserves a place in the bank? Tell us.</p>
+
+  {% if sent %}
+  <div class="card result result--win">
+    <span class="result__icon">✅</span>
+    <h2>Message received</h2>
+    <p class="muted">Thanks for reaching out — we'll reply shortly.</p>
+    <a class="btn btn--ghost" href="{{ url_for('contact') }}">Send another</a>
+  </div>
+  {% else %}
+  <form class="card setup setup--stack" method="post" action="{{ url_for('contact') }}">
+    <label>Name <input type="text" name="name" required maxlength="60" placeholder="Ada Lovelace" /></label>
+    <label>Email <input type="email" name="email" required placeholder="you@example.com" /></label>
+    <label>Topic
+      <select name="topic">
+        <option>Feedback</option>
+        <option>Bug report</option>
+        <option>Word suggestion</option>
+        <option>Collaboration</option>
+      </select>
+    </label>
+    <label>Message <textarea name="message" rows="5" required minlength="10" placeholder="Tell us what's on your mind…"></textarea></label>
+    <button class="btn btn--neon" type="submit">Send message</button>
+    <p class="muted small">This demo form validates your input then discards it — nothing is stored or emailed.</p>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

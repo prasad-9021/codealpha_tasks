@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics & Insights — StockVault{% endblock %}
+
+{% block content %}
+<div class="dashboard-header" style="margin-bottom: 2rem;">
+  <h1 style="font-size: 2rem; font-family: var(--font-heading);">Portfolio Analytics & Educational Insights</h1>
+  <p style="color: var(--text-muted); font-size: 0.95rem;">Visual breakdown of portfolio allocation, sector exposure, and rule-based concentration metrics.</p>
+</div>
+
+<!-- Analytics Key Metrics Cards -->
+<div class="metrics-grid">
+  <!-- Metric 1: Total Investment -->
+  <div class="glass-card metric-card">
+    <div class="metric-header">
+      <span>Total Portfolio Value</span>
+      <div class="metric-icon"><i class="fas fa-coins"></i></div>
+    </div>
+    <div class="metric-value">₹{{ "{:,.2f}".format(portfolio.total_investment) }}</div>
+    <div class="metric-subtext">Sum of all holdings</div>
+  </div>
+
+  <!-- Metric 2: Average Holding Value -->
+  <div class="glass-card metric-card">
+    <div class="metric-header">
+      <span>Average Holding Value</span>
+      <div class="metric-icon"><i class="fas fa-calculator"></i></div>
+    </div>
+    <div class="metric-value">
+      {% if portfolio.total_stocks > 0 %}
+        ₹{{ "{:,.2f}".format(portfolio.total_investment / portfolio.total_stocks) }}
+      {% else %}
+        ₹0.00
+      {% endif %}
+    </div>
+    <div class="metric-subtext">Per stock position</div>
+  </div>
+
+  <!-- Metric 3: Largest Holding -->
+  <div class="glass-card metric-card">
+    <div class="metric-header">
+      <span>Largest Position</span>
+      <div class="metric-icon"><i class="fas fa-arrow-up-right-dots"></i></div>
+    </div>
+    <div class="metric-value">
+      {% if portfolio.largest_holding %}
+        ₹{{ "{:,.2f}".format(portfolio.largest_holding.investment) }}
+      {% else %}
+        ₹0.00
+      {% endif %}
+    </div>
+    <div class="metric-subtext">
+      {% if portfolio.largest_holding %}
+        {{ portfolio.largest_holding.symbol }} ({{ portfolio.largest_holding.allocation_pct }}%)
+      {% else %}
+        None
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Metric 4: Smallest Holding -->
+  <div class="glass-card metric-card">
+    <div class="metric-header">
+      <span>Smallest Position</span>
+      <div class="metric-icon"><i class="fas fa-arrow-down-short-wide"></i></div>
+    </div>
+    <div class="metric-value">
+      {% if portfolio.smallest_holding %}
+        ₹{{ "{:,.2f}".format(portfolio.smallest_holding.investment) }}
+      {% else %}
+        ₹0.00
+      {% endif %}
+    </div>
+    <div class="metric-subtext">
+      {% if portfolio.smallest_holding %}
+        {{ portfolio.smallest_holding.symbol }} ({{ portfolio.smallest_holding.allocation_pct }}%)
+      {% else %}
+        None
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% if portfolio.holdings %}
+
+  <!-- Charts Grid Row 1: Doughnut & Bar Chart -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;" class="analytics-charts-grid">
+    
+    <!-- Chart 1: Portfolio Allocation Doughnut -->
+    <div class="glass-card">
+      <div class="section-title">
+        <h2><i class="fas fa-chart-pie"></i> Asset Allocation %</h2>
+      </div>
+      <div style="position: relative; height: 320px; width: 100%;">
+        <canvas id="allocationDoughnutChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Chart 2: Investment by Stock Bar Chart -->
+    <div class="glass-card">
+      <div class="section-title">
+        <h2><i class="fas fa-chart-bar"></i> Investment Value by Stock</h2>
+      </div>
+      <div style="position: relative; height: 320px; width: 100%;">
+        <canvas id="investmentBarChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Charts Grid Row 2: Sector Distribution & Risk Concentration -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;" class="analytics-charts-grid">
+    
+    <!-- Chart 3: Sector Distribution Pie Chart -->
+    <div class="glass-card">
+      <div class="section-title">
+        <h2><i class="fas fa-layer-group"></i> Sector Distribution</h2>
+      </div>
+      <div style="position: relative; height: 320px; width: 100%;">
+        <canvas id="sectorDistributionChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Risk Concentration Indicator Card -->
+    <div class="glass-card concentration-card">
+      <div class="section-title">
+        <h2><i class="fas fa-shield-halved"></i> Portfolio Risk Concentration Meter</h2>
+      </div>
+
+      <div class="concentration-meter-container" style="margin-top: 1rem;">
+        <div style="display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 0.5rem;">
+          <span>Single Stock Concentration Level:</span>
+          <span class="badge {{ portfolio.concentration.css_class }}">
+            {{ portfolio.concentration.level }}
+          </span>
+        </div>
+        
+        <div class="concentration-bar-track" style="height: 16px;">
+          <div class="concentration-bar-fill {{ portfolio.concentration.css_class }}" style="width: {{ portfolio.concentration.progress_pct }}%;"></div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-dim); margin-top: 0.5rem;">
+          <span>0 - 30% (Low)</span>
+          <span>31 - 50% (Moderate)</span>
+          <span>> 50% (High)</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 1.5rem; padding: 1rem; border-radius: var(--radius-md); background: var(--bg-glass); border: 1px solid var(--border-subtle);">
+        <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem;"><i class="fas fa-info-circle" style="color: var(--accent-primary);"></i> Risk Indicator Formula</h4>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">
+          Concentration is computed dynamically based on your largest single stock holding's allocation percentage (<strong>{{ portfolio.concentration.max_percentage }}%</strong>).
+        </p>
+      </div>
+
+      <p style="font-size: 0.78rem; color: var(--text-dim); margin-top: auto; line-height: 1.4;">
+        * Educational concentration indicator only. Does not constitute professional financial or portfolio risk rating.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Educational Insights Engine Section -->
+  <div class="glass-card">
+    <div class="section-title">
+      <h2><i class="fas fa-lightbulb"></i> Educational Portfolio Insights Engine</h2>
+    </div>
+    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+      Rule-based feedback generated dynamically by Python portfolio evaluation algorithms based on your current sample holdings.
+    </p>
+
+    <div class="insights-list">
+      {% for insight in insights %}
+        <div class="insight-item {{ insight.type }}">
+          <div class="insight-icon">
+            {% if insight.type == 'warning' %}
+              <i class="fas fa-exclamation-triangle"></i>
+            {% elif insight.type == 'success' %}
+              <i class="fas fa-check-circle"></i>
+            {% else %}
+              <i class="fas fa-info-circle"></i>
+            {% endif %}
+          </div>
+          <div class="insight-content">
+            <h4>{{ insight.title }}</h4>
+            <p>{{ insight.message }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+{% else %}
+
+  <div class="glass-card">
+    <div class="empty-state">
+      <i class="fas fa-chart-pie empty-state-icon"></i>
+      <h3>No analytics data available</h3>
+      <p>Please add holdings or load the demo portfolio to view dynamic allocation charts and sector distributions.</p>
+      <div style="display: flex; gap: 1rem; justify-content: center;">
+        <button class="btn btn-primary" onclick="openModal('add-holding-modal')">
+          <i class="fas fa-plus"></i> Add Holding
+        </button>
+        <button class="btn btn-secondary" onclick="loadDemoPortfolio()">
+          <i class="fas fa-magic"></i> Load Demo Portfolio
+        </button>
+      </div>
+    </div>
+  </div>
+
+{% endif %}
+
+<style>
+@media (max-width: 900px) {
+  .analytics-charts-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Portfolio Management — StockVault{% endblock %}
+
+{% block content %}
+<div class="dashboard-header" style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+  <div>
+    <h1 style="font-size: 2rem; font-family: var(--font-heading);">Portfolio Holdings Management</h1>
+    <p style="color: var(--text-muted); font-size: 0.95rem;">Manage, export, import, and review detailed investment calculations.</p>
+  </div>
+  
+  <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+    <button class="btn btn-primary" onclick="openModal('add-holding-modal')">
+      <i class="fas fa-plus"></i> Add Holding
+    </button>
+    <button class="btn btn-secondary" onclick="openModal('import-csv-modal')">
+      <i class="fas fa-file-import"></i> Import CSV
+    </button>
+    <a href="{{ url_for('export_csv') }}" class="btn btn-secondary">
+      <i class="fas fa-file-csv"></i> Export CSV
+    </a>
+    <a href="{{ url_for('export_txt') }}" class="btn btn-secondary">
+      <i class="fas fa-file-alt"></i> Export TXT
+    </a>
+  </div>
+</div>
+
+<!-- Active Portfolio Card -->
+<div class="glass-card" style="margin-bottom: 2rem;">
+  <div class="section-title">
+    <h2><i class="fas fa-wallet"></i> Current Holdings</h2>
+    {% if portfolio.holdings %}
+      <button class="btn btn-danger btn-sm" onclick="clearPortfolio()">
+        <i class="fas fa-trash"></i> Clear Portfolio
+      </button>
+    {% endif %}
+  </div>
+
+  {% if portfolio.holdings %}
+    <div class="table-container">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>Stock</th>
+            <th>Company Name</th>
+            <th>Sector</th>
+            <th>Quantity</th>
+            <th>Sample Price</th>
+            <th>Calculated Investment</th>
+            <th>Portfolio Allocation</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in portfolio.holdings %}
+            <tr>
+              <td data-label="Stock">
+                <div class="stock-badge">
+                  <div class="stock-icon">{{ item.symbol[:2] }}</div>
+                  <strong>{{ item.symbol }}</strong>
+                </div>
+              </td>
+              <td data-label="Company">{{ item.company }}</td>
+              <td data-label="Sector">
+                <span class="sector-chip">{{ item.sector }}</span>
+              </td>
+              <td data-label="Quantity"><strong>{{ item.quantity }}</strong></td>
+              <td data-label="Price">₹{{ "{:,.2f}".format(item.price) }}</td>
+              <td data-label="Investment"><strong>₹{{ "{:,.2f}".format(item.investment) }}</strong></td>
+              <td data-label="Allocation">
+                <div class="allocation-bar-container">
+                  <div class="allocation-track">
+                    <div class="allocation-fill" style="width: {{ item.allocation_pct }}%;"></div>
+                  </div>
+                  <span style="font-weight: 600; font-size: 0.85rem;">{{ item.allocation_pct }}%</span>
+                </div>
+              </td>
+              <td data-label="Actions">
+                <div class="table-actions">
+                  <button class="icon-btn" title="Edit Quantity" onclick="openEditModal('{{ item.symbol }}', '{{ item.company }}', {{ item.quantity }})">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="icon-btn danger" title="Remove Holding" onclick="confirmDelete('{{ item.symbol }}', '{{ item.company }}')">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Total Portfolio Summary Bar -->
+    <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div style="color: var(--text-muted); font-size: 0.9rem;">
+        Total Active Holdings: <strong>{{ portfolio.total_stocks }} Stocks</strong> across <strong>{{ portfolio.total_sectors }} Sectors</strong>
+      </div>
+      <div style="font-size: 1.25rem; font-family: var(--font-heading);">
+        Total Investment Value: <span style="color: var(--accent-secondary); font-weight: 800;">₹{{ "{:,.2f}".format(portfolio.total_investment) }}</span>
+      </div>
+    </div>
+
+  {% else %}
+    <div class="empty-state">
+      <i class="fas fa-folder-open empty-state-icon"></i>
+      <h3>Your portfolio is waiting.</h3>
+      <p>Add your first holding to start tracking your sample investment portfolio.</p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <button class="btn btn-primary" onclick="openModal('add-holding-modal')">
+          <i class="fas fa-plus"></i> Add First Holding
+        </button>
+        <button class="btn btn-secondary" onclick="loadDemoPortfolio()">
+          <i class="fas fa-magic"></i> Load Demo Portfolio
+        </button>
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+<!-- Stock Database Reference Card -->
+<div class="glass-card">
+  <div class="section-title">
+    <h2><i class="fas fa-database"></i> Stock Price Database (CodeAlpha Predefined Dictionary)</h2>
+  </div>
+  <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.25rem;">
+    Per the official CodeAlpha assignment requirements, stock prices are stored in a hardcoded Python dictionary.
+  </p>
+
+  <div class="table-container">
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>Symbol</th>
+          <th>Company Name</th>
+          <th>Sector</th>
+          <th>Sample Price (₹)</th>
+          <th>Quick Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for stock in all_stocks %}
+          <tr>
+            <td data-label="Symbol"><strong>{{ stock.symbol }}</strong></td>
+            <td data-label="Company">{{ stock.name }}</td>
+            <td data-label="Sector"><span class="sector-chip">{{ stock.sector }}</span></td>
+            <td data-label="Sample Price"><strong>₹{{ "{:,.2f}".format(stock.price) }}</strong></td>
+            <td data-label="Action">
+              <button class="btn btn-secondary btn-sm" onclick="openModal('add-holding-modal'); document.getElementById('add-stock-select').value='{{ stock.symbol }}'; updateAddPreview();">
+                <i class="fas fa-plus"></i> Select
+              </button>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

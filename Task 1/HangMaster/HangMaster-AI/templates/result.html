@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Round Result — HangMaster AI{% endblock %}
+{% block description %}Your HangMaster AI score breakdown: lives bonus, time bonus, combo streak and the word you were chasing.{% endblock %}
+
+{% block content %}
+<section class="section section--narrow">
+  {% if result %}
+  <div class="card result {{ 'result--win' if result.won else 'result--loss' }}">
+    <span class="result__icon">{{ '🏆' if result.won else '💀' }}</span>
+    <h1>{{ 'Victory' if result.won else 'Defeated' }}</h1>
+    <p class="muted">{% if result.timed_out %}Time ran out. {% endif %}{{ result.message }}</p>
+
+    <div class="result__word">
+      <p class="muted">The word was</p>
+      <p class="gold result__answer">{{ result.word }}</p>
+      <p class="muted">{{ result.hint }}</p>
+    </div>
+
+    <dl class="stats stats--4">
+      <div class="card stat"><dd>{{ result.score }}</dd><dt>Score</dt></div>
+      <div class="card stat"><dd>{{ result.lives_left }}</dd><dt>Lives left</dt></div>
+      <div class="card stat"><dd>{{ result.time_taken }}s</dd><dt>Time taken</dt></div>
+      <div class="card stat"><dd>×{{ result.combo }}</dd><dt>Combo</dt></div>
+    </dl>
+
+    <ul class="result__meta">
+      <li><span>Category</span><strong>{{ result.category }}</strong></li>
+      <li><span>Difficulty</span><strong>{{ result.difficulty|capitalize }}</strong></li>
+      <li><span>Mode</span><strong>{{ result.mode|capitalize }}</strong></li>
+      <li><span>Hints used</span><strong>{{ result.hints_used }}</strong></li>
+    </ul>
+
+    <div class="game__actions game__actions--center">
+      <a class="btn btn--neon" href="{{ url_for('game') }}">▶ Play Again</a>
+      <button class="btn btn--ghost" type="button" id="share"
+              data-share="I scored {{ result.score }} on HangMaster AI ({{ result.category }} · {{ result.difficulty }}) — the word was &quot;{{ result.word }}&quot;. Can you beat it?">
+        📤 Share Score
+      </button>
+      <a class="btn btn--ghost" href="{{ url_for('index') }}">🏠 Home</a>
+    </div>
+  </div>
+  {% if result.won %}<div id="confetti" class="confetti" aria-hidden="true"></div>{% endif %}
+  {% else %}
+  <div class="card result">
+    <h1>No round played yet</h1>
+    <p class="muted">Finish a game and your score breakdown lands here.</p>
+    <a class="btn btn--neon" href="{{ url_for('game') }}">Play a round</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

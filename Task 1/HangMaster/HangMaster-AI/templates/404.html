@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{% if server_error %}Something broke — HangMaster AI{% else %}404 — Page not found | HangMaster AI{% endif %}{% endblock %}
+{% block description %}The page you were looking for is not in the dictionary.{% endblock %}
+
+{% block content %}
+<section class="section section--narrow">
+  <div class="card result">
+    <h1 class="neon error__code">{{ '500' if server_error else '404' }}</h1>
+    <h2>{{ 'Something broke on our end' if server_error else "This word doesn't exist" }}</h2>
+    <p class="muted">
+      {% if server_error %}Try again in a moment, or head back to the arcade.
+      {% else %}You guessed a route that isn't in the dictionary. Six lives intact though.{% endif %}
+    </p>
+    <div class="game__actions game__actions--center">
+      <a class="btn btn--neon" href="{{ url_for('index') }}">Go home</a>
+      <a class="btn btn--ghost" href="{{ url_for('game') }}">Play a round</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

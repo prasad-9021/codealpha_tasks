@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Play Hangman — HangMaster AI Arcade{% endblock %}
+{% block description %}Choose a category, set your difficulty and race the clock in the HangMaster AI hangman arcade.{% endblock %}
+
+{% block content %}
+<section class="section game"
+         data-seconds="{{ seconds_left }}"
+         data-max-wrong="{{ max_wrong }}"
+         data-status="{{ state.status }}">
+  <div class="game__tags">
+    <span class="pill">{% if state.mode == 'mystery' and state.status == 'live' %}🎭 Mystery{% else %}{{ category.icon }} {{ category.name }}{% endif %}</span>
+    <span class="pill">{{ difficulty.label }}</span>
+    <span class="pill">{{ difficulty.seconds }}s round</span>
+    <a class="btn btn--ghost btn--sm" href="{{ url_for('index') }}">⚙ Change setup</a>
+  </div>
+
+  <div class="game__grid">
+    <div class="card game__stage">
+      <svg id="gallows" viewBox="0 0 220 240" role="img" aria-label="Hangman drawing">
+        <defs>
+          <linearGradient id="frame" gradientUnits="userSpaceOnUse" x1="20" y1="20" x2="190" y2="225">
+            <stop offset="0%" stop-color="#3ddbd0" /><stop offset="100%" stop-color="#e05ce0" />
+          </linearGradient>
+        </defs>
+        <g stroke="url(#frame)" stroke-width="5" stroke-linecap="round" fill="none">
+          <line x1="20" y1="225" x2="130" y2="225" />
+          <line x1="55" y1="225" x2="55" y2="20" />
+          <line x1="55" y1="20" x2="150" y2="20" />
+          <line x1="150" y1="20" x2="150" y2="48" />
+          <line x1="55" y1="55" x2="92" y2="20" />
+        </g>
+        <g id="body-parts" stroke="#f2f0ff" stroke-width="5" stroke-linecap="round" fill="none">
+          <circle class="part" data-part="1" cx="150" cy="70" r="22" />
+          <line class="part" data-part="2" x1="150" y1="92" x2="150" y2="155" />
+          <line class="part" data-part="3" x1="150" y1="108" x2="118" y2="132" />
+          <line class="part" data-part="4" x1="150" y1="108" x2="182" y2="132" />
+          <line class="part" data-part="5" x1="150" y1="155" x2="122" y2="198" />
+          <line class="part" data-part="6" x1="150" y1="155" x2="178" y2="198" />
+        </g>
+      </svg>
+      <div id="lives" class="lives" aria-label="Lives remaining"></div>
+      <p id="lives-label" class="muted"></p>
+    </div>
+
+    <div class="card game__panel">
+      <div class="timer">
+        <div class="timer__row"><span>Time remaining</span><strong id="clock">--:--</strong></div>
+        <div class="timer__track"><div id="timer-bar" class="timer__bar"></div></div>
+      </div>
+
+      <div id="word" class="word">{% for ch in masked.split(' ') %}<span class="word__slot">_</span>{% endfor %}</div>
+
+      <p id="hint" class="hint" hidden></p>
+
+      <div id="keyboard" class="keyboard">
+        {% for letter in alphabet %}
+        <button class="key" type="button" data-letter="{{ letter }}">{{ letter }}</button>
+        {% endfor %}
+      </div>
+
+      <div class="game__actions">
+        <button id="hint-btn" class="btn btn--ghost btn--sm" type="button">💡 Hint ({{ difficulty.hints }})</button>
+        <button id="reveal-btn" class="btn btn--ghost btn--sm" type="button">🔓 Free Reveal ({{ difficulty.reveals }})</button>
+        <button id="skip-btn" class="btn btn--ghost btn--sm" type="button">⏭ Skip Word</button>
+        <form method="post" action="{{ url_for('game') }}" class="inline-form">
+          <input type="hidden" name="category" value="{{ state.category }}" />
+          <input type="hidden" name="difficulty" value="{{ state.difficulty }}" />
+          <input type="hidden" name="mode" value="{{ state.mode }}" />
+          <button class="btn btn--ghost btn--sm" type="submit">↻ Restart</button>
+        </form>
+      </div>
+      <p id="status" class="game__status" role="status"></p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>window.HANGMASTER_RESULT_URL = "{{ url_for('result') }}";</script>
+{% endblock %}

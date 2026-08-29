@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}About HangMaster AI — Project & Tech Stack{% endblock %}
+{% block description %}How HangMaster AI was built: Flask routes, session-backed game state, scoring formula and the word bank.{% endblock %}
+
+{% block content %}
+<section class="section section--narrow">
+  <h1>About <span class="neon">HangMaster AI</span></h1>
+  <p class="lead">A premium take on hangman built as a Python internship portfolio piece — designed to show clean game logic, modular code, a JSON API and serious UI craft.</p>
+
+  <div class="card">
+    <h2>How a round works</h2>
+    <ul class="list">
+      <li>Pick one of four modes: Classic, Daily Challenge, Lucky Word or Mystery Category.</li>
+      <li>Pick one of eight categories, each holding 20+ curated words with hints.</li>
+      <li>Difficulty controls word length, hint budget and the countdown (120 / 90 / 60s).</li>
+      <li>Six wrong guesses complete the gallows and end the round.</li>
+      <li>Wins extend your combo streak, which multiplies into the next score.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Scoring formula</h2>
+<pre>base       = word_length * 12 * difficulty_multiplier
+lives      = lives_remaining * 40
+time       = seconds_remaining * 2.5
+combo      = min(streak, 10) * 35
+penalty    = hints_used * 45
+subtotal   = max(0, base + lives + time + combo - penalty)
+mode_bonus = 25% (daily) | 50% (lucky) | 0%
+total      = subtotal + mode_bonus</pre>
+  </div>
+
+  <div class="card">
+    <h2>Architecture</h2>
+    <ul class="list">
+      <li><strong>app.py</strong> — Flask routes for pages plus a small JSON API (<code>/api/guess</code>, <code>/api/hint</code>, <code>/api/reveal</code>, <code>/api/skip</code>, <code>/api/timeout</code>).</li>
+      <li><strong>game_data.py</strong> — pure Python lists and dictionaries: categories, words, hints, difficulties, quotes and roasts.</li>
+      <li><strong>Session state</strong> — the secret word never reaches the browser until the round ends.</li>
+      <li><strong>static/js/script.js</strong> — rendering, keyboard input, timer, sounds and confetti, no frameworks.</li>
+      <li><strong>static/css/style.css</strong> — hand-written glassmorphism design system, zero Bootstrap.</li>
+    </ul>
+  </div>
+
+  <div class="game__actions">
+    <a class="btn btn--neon" href="{{ url_for('game') }}">Play a round</a>
+    <a class="btn btn--ghost" href="{{ url_for('contact') }}">Get in touch</a>
+  </div>
+</section>
+{% endblock %}
