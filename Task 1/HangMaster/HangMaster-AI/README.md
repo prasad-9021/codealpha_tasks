@@ -58,16 +58,6 @@ The game includes multiple categories, difficulty levels, game modes, countdown 
 <img width="1346" height="649" alt="image" src="https://github.com/user-attachments/assets/9e2513f6-5d21-4b34-91c1-75ba4ad7d18a" />
 
 
-Take a screenshot of the **main/landing page before starting the game**.
-
-The screenshot should preferably show:
-
-* HangMaster AI title
-* Hero section
-* Categories
-* Difficulty selection
-* Game setup/start section
-
 ### Screenshot:
 
 <p align="center">
@@ -79,21 +69,6 @@ The screenshot should preferably show:
 ## 🎮 2. Gameplay Screen
 
 <img width="1352" height="648" alt="image" src="https://github.com/user-attachments/assets/f6bc167f-ba48-4f57-8366-050a5eb1393f" />
-
-
-Start a game and take a screenshot while the game is running.
-
-Try to capture:
-
-* Hidden word
-* Category
-* Timer
-* Lives
-* Keyboard
-* Hint button
-* Hangman illustration
-* Score/game information
-
 
 ### Screenshot:
 
@@ -107,19 +82,6 @@ Try to capture:
 
 <img width="1296" height="649" alt="image" src="https://github.com/user-attachments/assets/6b25a307-4cfd-4031-b24a-226bff4c87ac" />
 
-
-Complete a game and capture the **result screen**.
-
-Preferably show:
-
-* Final score
-* Word
-* Time
-* Combo
-* XP
-* Achievement
-* Win/loss message
-* Play Again option
 
 ### Screenshot:
 
