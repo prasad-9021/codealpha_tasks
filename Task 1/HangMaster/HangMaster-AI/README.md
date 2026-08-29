@@ -55,8 +55,8 @@ The game includes multiple categories, difficulty levels, game modes, countdown 
 
 ## 🏠 1. Landing Page
 
-**<img width="1346" height="649" alt="image" src="https://github.com/user-attachments/assets/9e2513f6-5d21-4b34-91c1-75ba4ad7d18a" />
-**
+<img width="1346" height="649" alt="image" src="https://github.com/user-attachments/assets/9e2513f6-5d21-4b34-91c1-75ba4ad7d18a" />
+
 
 Take a screenshot of the **main/landing page before starting the game**.
 
@@ -78,8 +78,8 @@ The screenshot should preferably show:
 
 ## 🎮 2. Gameplay Screen
 
-**<img width="1352" height="648" alt="image" src="https://github.com/user-attachments/assets/f6bc167f-ba48-4f57-8366-050a5eb1393f" />
-**
+<img width="1352" height="648" alt="image" src="https://github.com/user-attachments/assets/f6bc167f-ba48-4f57-8366-050a5eb1393f" />
+
 
 Start a game and take a screenshot while the game is running.
 
@@ -105,8 +105,8 @@ Try to capture:
 
 ## 🏆 3. Result / Score Screen
 
-**<img width="1296" height="649" alt="image" src="https://github.com/user-attachments/assets/6b25a307-4cfd-4031-b24a-226bff4c87ac" />
-**
+<img width="1296" height="649" alt="image" src="https://github.com/user-attachments/assets/6b25a307-4cfd-4031-b24a-226bff4c87ac" />
+
 
 Complete a game and capture the **result screen**.
 
